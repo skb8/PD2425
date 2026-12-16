@@ -1,0 +1,19 @@
+# PD2425 (V2425A) prototype, based on the stock OriginOS 5 build
+# PD2425_A_15.0.19.3.W10.V000L1. Not tested on hardware.
+#
+# These EROFS entries map stock logical names to the same mount points.
+# Preserve slot selection and read-only mounts. This table is only for
+# the TWRP mount manager, not Android first-stage init or an AVB setup.
+# It does not configure or change boot verification.
+# Slot selection here does not establish whether recovery itself is slotted.
+# Omit optional OEM and nested VGC mounts until needed and validated.
+# Omit /data and /metadata: stock uses F2FS and wrapped-key encryption;
+# this prototype does not implement decryption or expose wipe/format actions.
+# Omit cache (stock logdata), removable storage, and raw boot/misc targets.
+#
+# source    mountpoint  type   mount flags   fs_mgr flags
+system      /system     erofs  ro            wait,slotselect,logical
+system_ext  /system_ext erofs  ro            wait,slotselect,logical
+product     /product    erofs  ro            wait,slotselect,logical
+vendor      /vendor     erofs  ro            wait,slotselect,logical
+odm         /odm        erofs  ro            wait,slotselect,logical
